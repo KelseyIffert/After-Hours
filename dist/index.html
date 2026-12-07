@@ -1,0 +1,171 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <meta name="theme-color" content="#060810" />
+  <title>AFTER HOURS</title>
+  <script type="module" crossorigin src="/assets/index-h1r9wXvz.js"></script>
+  <link rel="stylesheet" crossorigin href="/assets/index-CbhLYHHC.css">
+</head>
+<body>
+  <canvas id="game"></canvas>
+
+  <div id="fx" aria-hidden="true">
+    <div class="fx-grain"></div>
+    <div class="fx-vignette"></div>
+    <div class="fx-scan"></div>
+    <div class="fx-dread"></div>
+    <div class="fx-hit"></div>
+    <div class="fx-flash"></div>
+  </div>
+
+  <div id="hud" class="hidden">
+    <div class="hud-top">
+      <div class="hud-loc">
+        <div class="hud-loc-name" id="hud-location">THE MERIDIAN HOTEL</div>
+        <div class="hud-loc-sub"><span id="hud-clock">22:04</span> <i></i> <span id="hud-phase">EVENING SHIFT</span></div>
+      </div>
+      <div class="hud-vitals">
+        <div class="vital" id="vital-health"><span>VITALS</span><div class="bar"><i></i></div></div>
+        <div class="vital small" id="vital-stamina"><span>BREATH</span><div class="bar"><i></i></div></div>
+        <div class="vital small" id="vital-battery"><span>TORCH</span><div class="bar"><i></i></div></div>
+        <div class="vital small" id="vital-dread"><span>DREAD</span><div class="bar"><i></i></div></div>
+      </div>
+    </div>
+
+    <div class="hud-left">
+      <div class="hud-card">
+        <div class="hud-card-head"><span>OBJECTIVES</span><b id="hud-obj-count">0</b></div>
+        <ul id="hud-objectives"></ul>
+      </div>
+      <div class="hud-card compact">
+        <div class="hud-card-head"><span>SHIFT LEDGER</span></div>
+        <div class="ledger-row"><span>FUNDS</span><b id="hud-funds">$4,200</b></div>
+        <div class="ledger-row"><span>SUPPLIES</span><b id="hud-supplies">—</b></div>
+        <div class="ledger-row"><span>EVIDENCE</span><b id="hud-evidence">0</b></div>
+      </div>
+    </div>
+
+    <div class="hud-right">
+      <div class="hud-status" id="hud-status"></div>
+      <div class="hud-tools">
+        <div class="tool" title="Flashlight (F)"><span class="dot" id="dot-torch"></span>TORCH</div>
+        <div class="tool" title="Camera (C)"><span class="dot" id="dot-cam"></span>CAM <b id="hud-film">2</b></div>
+        <div class="tool" title="Noise"><span class="dot" id="dot-noise"></span>NOISE</div>
+      </div>
+    </div>
+
+    <div class="hud-center">
+      <div class="crosshair" id="crosshair"><i></i><i></i><i></i><i></i></div>
+      <div class="interact-prompt" id="interact-prompt"><kbd>E</kbd><span></span></div>
+      <div class="subtitles" id="subtitles"></div>
+    </div>
+
+    <div class="hud-bottom">
+      <div class="hint-line" id="hud-hint"></div>
+      <div class="compass" id="compass"><div class="compass-needle"></div><span id="compass-label">N</span></div>
+    </div>
+
+    <div class="hud-danger" id="hud-danger"><span>THREAT PROXIMITY</span><div class="danger-bar"><i></i></div></div>
+  </div>
+
+  <div id="touch" class="hidden">
+    <div class="stick" id="stick"><div class="stick-base"></div><div class="stick-knob" id="stick-knob"></div></div>
+    <div class="touch-actions">
+      <button data-act="interact" class="t-btn big">E</button>
+      <button data-act="flashlight" class="t-btn">F</button>
+      <button data-act="run" class="t-btn">RUN</button>
+      <button data-act="crouch" class="t-btn">CRCH</button>
+      <button data-act="jump" class="t-btn">JMP</button>
+      <button data-act="camera" class="t-btn">CAM</button>
+      <button data-act="inventory" class="t-btn">TAB</button>
+      <button data-act="pause" class="t-btn">II</button>
+    </div>
+  </div>
+
+  <div id="ui"></div>
+
+  <!-- MENUS -->
+  <section id="boot" class="screen boot">
+    <div class="boot-mark">AH</div>
+    <div class="boot-line"><i></i></div>
+    <div class="boot-text">INITIALISING PROPERTY SYSTEMS</div>
+  </section>
+
+  <section id="menu" class="screen menu hidden">
+    <div class="menu-bg"></div>
+    <div class="menu-inner">
+      <div class="brand">
+        <div class="brand-kicker">MERIDIAN GROUP · PROPERTY 07 · NIGHT DIVISION</div>
+        <h1>AFTER<span>HOURS</span></h1>
+        <p class="tagline">The building is not closed. It is waiting.</p>
+      </div>
+      <nav class="menu-nav">
+        <button class="m-btn primary" data-menu="new">NEW SHIFT</button>
+        <button class="m-btn" data-menu="load">CONTINUE / LOAD</button>
+        <button class="m-btn" data-menu="modes">GAME MODES</button>
+        <button class="m-btn" data-menu="controls">CONTROLS</button>
+        <button class="m-btn ghost" data-menu="settings">SETTINGS</button>
+      </nav>
+      <div class="menu-foot">
+        <span>HEADPHONES RECOMMENDED</span>
+        <span class="sep">/</span>
+        <span>SAVES ARE LOCAL TO THIS DEVICE</span>
+      </div>
+    </div>
+    <div class="menu-side">
+      <div class="case-file">
+        <div class="case-label">CASE FILE 07-13</div>
+        <p id="menu-blurb">Two properties. One missing night shift. The Meridian Hotel still logs every guest who never checked out.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="overlay" class="screen overlay hidden">
+    <div class="overlay-panel">
+      <header class="overlay-head">
+        <div>
+          <div class="overlay-kicker" id="ov-kicker">SYSTEM</div>
+          <h2 id="ov-title">PAUSED</h2>
+        </div>
+        <button class="x-btn" id="ov-close" title="Close">ESC</button>
+      </header>
+      <div class="overlay-body" id="ov-body"></div>
+    </div>
+  </section>
+
+  <section id="journal" class="screen journal hidden">
+    <div class="journal-panel">
+      <header class="overlay-head">
+        <div>
+          <div class="overlay-kicker">FIELD TERMINAL</div>
+          <h2>CASE JOURNAL</h2>
+        </div>
+        <button class="x-btn" id="journal-close">TAB</button>
+      </header>
+      <div class="journal-tabs" id="journal-tabs"></div>
+      <div class="journal-body" id="journal-body"></div>
+      <footer class="journal-foot" id="journal-foot"></footer>
+    </div>
+  </section>
+
+  <section id="ending" class="screen ending hidden">
+    <div class="ending-panel">
+      <div class="overlay-kicker" id="end-kicker">CASE CLOSED</div>
+      <h2 id="end-title">THE LONG NIGHT</h2>
+      <div class="ending-text" id="end-text"></div>
+      <div class="ending-stats" id="end-stats"></div>
+      <div class="ending-actions">
+        <button class="btn" id="end-continue">CONTINUE</button>
+        <button class="btn ghost" id="end-menu">RETURN TO TITLE</button>
+      </div>
+    </div>
+  </section>
+
+  <div id="toasts" class="toasts"></div>
+  <div id="modal" class="modal hidden"></div>
+  <div id="mobile-hint" class="mobile-hint hidden">Rotate your device for the full property view →</div>
+
+</body>
+</html>
